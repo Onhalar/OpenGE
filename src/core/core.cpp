@@ -1,36 +1,80 @@
+#include "OpenGE/rendering/OpenGL/backend.hpp"
 #include <OpenGE/core/core.hpp>
+#include <OpenGE/core/window.hpp>
+#include <OpenGE/core/exceptions.hpp>
 
-#include <cstdio>
+#include <OpenGE/rendering/backend.hpp>
+
 #include <unordered_map>
+#include <string>
 
-namespace core {
-    void init(int argc, char **argv) {
+namespace OpenGE {
 
-        std::unordered_map<const char*, bool*> systemFlags = {
-            { "--debug", &debugMode }
-        };
+    // FUNCTIONS
+    namespace core {
 
-        // initalise flags
-        for (auto& [key, flag] : systemFlags) { *flag = false; }
+        void init(const char* name, int argc, char **argv) {
 
-        // load in arguments
-        CommandLineArguments = {};
-        for (int i = 0; i < argc; ++i) {
-            const char* flag = argv[i];
+            std::unordered_map<std::string, bool*> systemFlags = {
+                { "--debug", &debugMode }
+            };
 
-            CommandLineArguments.push_back(flag);
+            // load in arguments
+            for (int i = 0; i < argc; ++i) {
+                std::string flag = argv[i];
+                CommandLineArguments.push_back(argv[i]);
 
-            if (systemFlags.find(flag) != systemFlags.end()) { *systemFlags[flag] = true; }
+                auto it = systemFlags.find(flag);
+                if (it != systemFlags.end()) { *it->second = true; }
+            }
+
+            if (!OpenGE::window::init()) {
+                OpenGE::core::shutdown(1);
+                return;
+            }
+
+            OpenGE::rendering::prepare();
+
+            window::create(name);
+
+            OpenGE::rendering::setupContext();
         }
 
-        std::printf("Successfully initialised\n");
+        void mainloop() {
+
+            while (!OpenGE::window::shouldClose()) {
+                OpenGE::window::pollEvents();
+
+                /* ENGINE MODULES HANDLING */
+
+                /* RENDERING */
+
+                OpenGE::rendering::present();
+            }
+
+        }
+
+        int shutdown(int code) {
+            window::destroy();
+
+            OpenGE::rendering::destroyContext();
+
+            return code;
+        }
+
     }
 
-    void mainloop() {
+    // GLOBAL VARIABLES
+    namespace core {
+
+        std::vector<const char*> CommandLineArguments;
+
+        #ifdef OPENGE_TEST_BUILD
+            bool debugMode = true;
+        #else
+            bool debugMode = false;
+        #endif
 
     }
 
-    void shutdown() {
-
-    }
 }

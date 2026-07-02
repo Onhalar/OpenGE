@@ -3,24 +3,26 @@
 
 #include <vector>
 
-// FUNCTIONS
-namespace core {
+namespace OpenGE {
+    // FUNCTIONS
+    namespace core {
 
-    void init(int argc, char** argv);
+        void init(const char* name, int argc = 0, char **argv = {});
 
-    void mainloop();
+        void mainloop();
 
-    void shutdown();
+        int shutdown(int code = 0);
 
-}
+    }
 
-// GLOBAL VARIABLES
-namespace core {
+    // GLOBAL VARIABLES
+    namespace core {
 
-    extern std::vector<const char*> CommandLineArguments;
-    
-    extern bool debugMode;
-
+        extern std::vector<const char*> CommandLineArguments;
+        
+        extern bool debugMode;
+        
+    }
 }
 
 #endif // CORE_ENGINE_MODULE
