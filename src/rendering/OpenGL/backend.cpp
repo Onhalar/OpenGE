@@ -1,9 +1,21 @@
-#include "OpenGE/core/core.hpp"
+#include "OpenGE/core/projectPath.hpp"
+#include <fstream>
 #include <glad/glad.h>
+#include <json.hpp>
+
+#include <OpenGE/core/config.hpp>
+#include <OpenGE/core/core.hpp>
+#include <OpenGE/core/exceptions.hpp>
+#include <OpenGE/core/window.hpp>
+#include <OpenGE/core/types.hpp>
+
+#include <OpenGE/debug/console.hpp>
 
 #include <OpenGE/rendering/OpenGL/backend.hpp>
-#include <OpenGE/core/window.hpp>
-#include <OpenGE/debug/console.hpp>
+#include <OpenGE/rendering/OpenGL/shader.hpp>
+#include <OpenGE/rendering/OpenGL/UBO.hpp>
+
+using namespace nlohmann;
 
 namespace OpenGE {
 
@@ -45,6 +57,28 @@ namespace OpenGE {
         }
 
         void destroyContext() {
+            throw OpenGE::core::exceptions::NotImplemented("OpenGL context clearing not yet implemented");
+        }
+
+        void prepareShaders(Types::PathLocal shaderConfigFile = core::config::shaderConfigFile) {
+            std::ifstream file(core::getAbsolutePath(shaderConfigFile));
+            json data = json::parse(file);
+
+            for (auto& [name, shaderModules] : data.items()) {
+                shaderRepository.insert( 
+                    {
+                        name,
+                        shader(
+                            name,
+                            core::getAbsolutePath(shaderModules["vert"].get<Types::PathLocal>()),
+                            core::getAbsolutePath(shaderModules["frag"].get<Types::PathLocal>())
+                        )
+                    }
+                );
+            }
+        }
+
+        void setupCameraTransformBufer() {
             
         }
 

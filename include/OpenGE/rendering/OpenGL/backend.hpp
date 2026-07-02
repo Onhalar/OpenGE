@@ -1,5 +1,5 @@
-#ifndef RENDER_ENGINE_HEADER
-#define RENDER_ENGINE_HEADER
+#ifndef RENDER_BACKEND_ENGINE_HEADER
+#define RENDER_BACKEND_ENGINE_HEADER
 
 namespace OpenGE {
 
@@ -17,8 +17,10 @@ namespace OpenGE {
 
         void destroyContext();
 
+        void prepareShaders();
+
     }
 
 }
 
-#endif // RENDER_ENGINE_HEADER
+#endif // RENDER_BACKEND_ENGINE_HEADER

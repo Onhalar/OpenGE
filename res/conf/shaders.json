@@ -1,0 +1,6 @@
+{
+    "default": {
+        "vert": "res/shaders/default.vert",
+        "frag": "res/shaders/default.frag"
+    }
+}

@@ -12,6 +12,7 @@ include(FetchContent)
 set(CORE_SOURCES
     src/core/core.cpp
     src/core/window.cpp
+    src/core/projectPath.cpp
 )
 set(DEBUG_SOURCES
     src/debug/console.cpp
@@ -24,6 +25,13 @@ if(OPENGE_BACKEND_VULKAN)
 else()
     set(RENDERING_SOURCES
         src/rendering/OpenGL/backend.cpp
+
+        src/rendering/OpenGL/VBO.cpp
+        src/rendering/OpenGL/VAO.cpp
+        src/rendering/OpenGL/EBO.cpp
+        src/rendering/OpenGL/UBO.cpp
+        src/rendering/OpenGL/render.cpp
+        src/rendering/OpenGL/shader.cpp
     )
 endif()
 
@@ -74,6 +82,7 @@ target_link_libraries(OpenGE PUBLIC
 
 
 # COMPILATION
+
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
     set_property(CACHE CMAKE_BUILD_TYPE PROPERTY STRINGS "Debug" "Release" "RelWithDebInfo" "MinSizeRel")

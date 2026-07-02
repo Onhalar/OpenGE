@@ -52,6 +52,8 @@ namespace OpenGE {
                 OpenGE::rendering::present();
             }
 
+            shutdown(0);
+
         }
 
         int shutdown(int code) {
